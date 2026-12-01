@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(web-fetch)",
+      "Bash(curl -s \"https://huacaibc.com/index/document/067a02fb6fe6410b99c629ef4ce4c077\")",
+      "Bash(for p:*)",
+      "Bash(do echo:*)",
+      "Bash(curl -s -o - -w \"\\\\n[HTTP %{http_code}]\\\\n\" \"https://huacaibc.com/$p\")",
+      "Bash(done)",
+      "Bash(grep -oE '[a-zA-Z0-9$_.]+\\\\s*=\\\\s*\"\"\"\"/index/document[^\"\"\"\"]*\"\"\"\"' /tmp/hc-index.js)",
+      "Bash(curl -s \"https://hd.huacaibc.com/huacai/document/selectDocumentListByCourseId/067a02fb6fe6410b99c629ef4ce4c077\" -H \"User-Agent: Mozilla/5.0\")",
+      "Skill(agent-browser)",
+      "Bash(TOKEN=\"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJvbS1fVDYtcnUtd2xzU1AwS1RXampuV3dMczBRIiwibG9naW5fdXNlcl9rZXkiOiI4ZjFkODg2NS1hM2Q4LTRkNzAtYjQwYi1kZDFkNzhhMThmZTcifQ.Khhgm_dU03kdNldk99VmFO_JTmdV5YVsSi0J_fX_M9vEce1CIFwX35cGmIJjk273j4M0IQ2zh6ufXmd7iFCMUg\")",
+      "Bash(curl -s \"https://hd.huacaibc.com/huacai/document/selectDocumentListByCourseId/067a02fb6fe6410b99c629ef4ce4c077\" -H \"Authorization: Bearer $TOKEN\" -H \"User-Agent: Mozilla/5.0\" -o /tmp/hc-doclist.json -w \"[HTTP %{http_code}] size=%{size_download}\\\\n\")",
+      "Bash(ls /d/intelligent-customer/docs/*.md)",
+      "Bash(sort -t. -k1 -n)",
+      "Bash(curl:*)"
+    ]
+  }
+}
