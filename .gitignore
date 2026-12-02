@@ -1,0 +1,16 @@
+# Build artifacts
+target/
+build/
+dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Node
+node_modules/
+
+# Logs & temp
+*.log
+.DS_Store
