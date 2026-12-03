@@ -174,4 +174,13 @@ public class BaseConstants {
 
     // Swagger文档中日期字段统一展示的示例值(yyyy-MM-dd HH:mm:ss)
     public static final String STRING_DATE_EXAMPLE = "2026-10-30 13:13:01";
+
+    // 趋势图统计天数(含今天)
+    public static final Integer INTEGER_TREND_DAYS = 7;
+
+    // 日期格式(与SQL中date_format的输出格式保持一致)
+    public static final String STRING_DATE_PATTERN = "yyyy-MM-dd";
+
+    //意图编码规则: 只允许小写字母、数字与下划线
+    public static final String INTENT_CODE_PATTERN = "^[a-z0-9_]+$";
 }
