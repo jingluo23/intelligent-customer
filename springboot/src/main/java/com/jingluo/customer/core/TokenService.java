@@ -1,6 +1,7 @@
 package com.jingluo.customer.core;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.jingluo.customer.constants.BaseConstants;
 import com.jingluo.customer.domain.LoginUser;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -151,8 +152,8 @@ public class TokenService {
      */
     public String getToken(HttpServletRequest request) {
         String token = request.getHeader(header);
-        if (StringUtils.hasText(token) && token.startsWith("Bearer ")) {
-            return token.substring(7);
+        if (StringUtils.hasText(token) && token.startsWith(BaseConstants.STRING_BEARER_HEADER_PREFIX)) {
+            return token.substring(BaseConstants.STRING_BEARER_HEADER_PREFIX.length());
         }
 
         return token;

@@ -14,7 +14,11 @@
       "Bash(curl -s \"https://hd.huacaibc.com/huacai/document/selectDocumentListByCourseId/067a02fb6fe6410b99c629ef4ce4c077\" -H \"Authorization: Bearer $TOKEN\" -H \"User-Agent: Mozilla/5.0\" -o /tmp/hc-doclist.json -w \"[HTTP %{http_code}] size=%{size_download}\\\\n\")",
       "Bash(ls /d/intelligent-customer/docs/*.md)",
       "Bash(sort -t. -k1 -n)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(git add *)",
+      "Bash(git commit -m 'feat\\(springboot\\): 添加SpringBoot后端源码及.gitignore *)",
+      "Bash(git push *)",
+      "Bash(head:*)"
     ]
   }
 }

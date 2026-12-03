@@ -105,4 +105,73 @@ public class BaseConstants {
 
     // 提示消息: 查询列表成功
     public static final String STRING_QUERY_LIST_SUCCESS = "查询列表成功";
+
+    // 通配符(匹配任意值)
+    public static final String STRING_WILDCARD = "*";
+
+    // 所有路径的URL匹配模式
+    public static final String STRING_ALL_PATH_PATTERN = "/**";
+
+    // 本地文件上传的静态资源映射路径模式
+    public static final String STRING_PROFILE_PATH_PATTERN = "/profile/**";
+
+    // 本地文件系统协议前缀
+    public static final String STRING_FILE_PROTOCOL_PREFIX = "file:";
+
+    // 跨域预检请求缓存时间(单位:秒)
+    public static final Long LONG_CORS_MAX_AGE = 1800L;
+
+    // 根路径(对应首页启动提示接口)
+    public static final String STRING_PATH_ROOT = "/";
+
+    // 登录接口路径
+    public static final String STRING_PATH_LOGIN = "/login";
+
+    // 注册接口路径
+    public static final String STRING_PATH_REGISTER = "/register";
+
+    // 退出登录接口路径
+    public static final String STRING_PATH_LOGOUT = "/logout";
+
+    // Swagger接口文档页面路径
+    public static final String STRING_PATH_DOCS = "/docs";
+
+    // Swagger UI静态资源路径模式
+    public static final String STRING_PATH_SWAGGER_UI = "/swagger-ui/**";
+
+    // Swagger UI首页路径
+    public static final String STRING_PATH_SWAGGER_UI_HTML = "/swagger-ui.html";
+
+    // OpenAPI接口描述路径模式
+    public static final String STRING_PATH_API_DOCS = "/v3/api-docs/**";
+
+    // Swagger依赖的webjars静态资源路径模式
+    public static final String STRING_PATH_WEBJARS = "/webjars/**";
+
+    // Swagger认证方案名称(Authorize按钮对应的"钥匙"名)
+    public static final String STRING_BEARER_SCHEME_NAME = "Bearer";
+
+    // Authorization请求头中token的Bearer前缀(注意末尾带空格)
+    public static final String STRING_BEARER_HEADER_PREFIX = "Bearer ";
+
+    // OpenAPI规范要求的HTTP认证scheme值(小写)
+    public static final String STRING_BEARER_AUTH_SCHEME = "bearer";
+
+    // Bearer令牌的格式标识
+    public static final String STRING_BEARER_FORMAT_JWT = "JWT";
+
+    // Swagger文档标题
+    public static final String STRING_API_DOC_TITLE = "WMS 仓库管理系统接口文档";
+
+    // Swagger文档描述
+    public static final String STRING_API_DOC_DESCRIPTION = "在线接口调试文档: 先调用 /login 获取token, 再点击右上角 Authorize 填入即可测试需要登录的接口";
+
+    // Swagger文档版本号
+    public static final String STRING_API_DOC_VERSION = "1.0";
+
+    // OpenAPI的date-time格式标记
+    public static final String STRING_DATE_TIME_FORMAT = "date-time";
+
+    // Swagger文档中日期字段统一展示的示例值(yyyy-MM-dd HH:mm:ss)
+    public static final String STRING_DATE_EXAMPLE = "2026-10-30 13:13:01";
 }
