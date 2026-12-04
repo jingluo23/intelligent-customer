@@ -1,5 +1,6 @@
 package com.jingluo.customer.controller.system;
 
+import com.jingluo.customer.constants.BaseConstants;
 import com.jingluo.customer.controller.BaseController;
 import com.jingluo.customer.domain.base.AjaxResult;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,6 +17,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class IndexController extends BaseController {
     @GetMapping
     public AjaxResult home() {
-        return success("恭喜你, 成功启动了SpringBoot后端~");
+        return success(BaseConstants.STRING_MSG_WELCOME);
     }
 }

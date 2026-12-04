@@ -13,6 +13,12 @@ public class BaseConstants {
     // 长整型0
     public static final Long LONG_0 = 0L;
 
+    // 长整型1
+    public static final Long LONG_1 = 1L;
+
+    // 长整型2
+    public static final Long LONG_2 = 2L;
+
     // 整型0
     public static final Integer INTEGER_0 = 0;
 
@@ -316,7 +322,7 @@ public class BaseConstants {
     // 提示消息: 索引重建成功
     public static final String STRING_MSG_REBUILD_SUCCESS = "索引重建成功";
 
-    // AI文档解析客户端: 读取超时(毫秒, 文档解析耗时长于状态查询)
+    // AI客户端: 长耗时接口读取超时(毫秒, 文档解析与智能问答共用, 均涉及多次模型调用)
     public static final Integer INTEGER_PARSE_READ_TIMEOUT_MS = 60000;
 
     // FastAPI知识库接口路径: 文档解析切分
@@ -432,4 +438,268 @@ public class BaseConstants {
 
     // 提示消息: 重新解析失败(拼接详情时的前缀)
     public static final String STRING_MSG_REPARSE_FAILED_PREFIX = "重新解析失败: ";
+
+    // FastAPI智能问答接口路径: 多轮知识库问答
+    public static final String STRING_PATH_AI_CHAT = "/ai/chat";
+
+    // 请求体字段名: 本轮问题
+    public static final String STRING_KEY_QUESTION = "question";
+
+    // 请求体字段名: 历史消息列表
+    public static final String STRING_KEY_HISTORY = "history";
+
+    // JSON响应字段名: FastAPI框架级错误详情(路由未注册等场景只有 detail 字段)
+    public static final String STRING_KEY_DETAIL = "detail";
+
+    // 提示消息: AI问答服务调用失败(通用兜底文案)
+    public static final String STRING_MSG_AI_CHAT_CALL_FAILED = "AI 问答服务调用失败";
+
+    // 提示消息: AI问答失败(HTTP状态码前缀, 拼接形如 "AI 问答失败(HTTP 500): 详情")
+    public static final String STRING_MSG_AI_CHAT_HTTP_FAILED_PREFIX = "AI 问答失败(HTTP ";
+
+    // 提示消息: AI问答失败(HTTP状态码与详情之间的连接符)
+    public static final String STRING_MSG_AI_CHAT_HTTP_FAILED_SUFFIX = "): ";
+
+    // 提示消息: AI问答失败(业务msg为空时的兜底文案)
+    public static final String STRING_MSG_AI_CHAT_FAILED = "AI 问答失败";
+
+    // 提示消息: 无法连接AI问答服务
+    public static final String STRING_MSG_AI_CHAT_SERVICE_UNREACHABLE = "无法连接 AI 问答服务，请确认 FastAPI 已启动";
+
+    // 提示消息: AI问答服务未返回结果
+    public static final String STRING_MSG_AI_CHAT_EMPTY_RESULT = "AI 问答服务未返回结果";
+
+    // 提示消息: AI问答服务未返回问答数据
+    public static final String STRING_MSG_AI_CHAT_EMPTY_DATA = "AI 问答服务未返回问答数据";
+
+    // FastAPI智能问答接口路径: SSE 流式问答
+    public static final String STRING_PATH_AI_CHAT_STREAM = "/ai/chat/stream";
+
+    // SSE协议数据行前缀(每条事件格式为 "data: {json}")
+    public static final String STRING_SSE_DATA_PREFIX = "data:";
+
+    // SSE协议通用结束标记(本接口以 done 事件收尾, 按通用规范兼容跳过)
+    public static final String STRING_SSE_DONE_MARK = "[DONE]";
+
+    // 提示消息: AI流式响应读取中断(拼接详情时的前缀)
+    public static final String STRING_MSG_AI_STREAM_READ_INTERRUPTED_PREFIX = "AI 流式响应读取中断: ";
+
+    // SSE连接超时时间(毫秒): 超时后容器触发 onTimeout 回调断开连接, 避免连接悬挂
+    public static final Long LONG_SSE_TIMEOUT_MS = 180_000L;
+
+    // 消息角色/事件类型: user(客户)
+    public static final String STRING_ROLE_USER = "user";
+
+    // 消息角色: assistant(AI)
+    public static final String STRING_ROLE_ASSISTANT = "assistant";
+
+    // SSE事件类型: 工具调用步骤
+    public static final String STRING_EVENT_STAGE = "stage";
+
+    // SSE事件类型: 增量文本
+    public static final String STRING_EVENT_DELTA = "delta";
+
+    // SSE事件类型: 最终结果
+    public static final String STRING_EVENT_DONE = "done";
+
+    // SSE事件类型: 流内异常
+    public static final String STRING_EVENT_ERROR = "error";
+
+    // JSON字段名: 事件类型
+    public static final String STRING_KEY_TYPE = "type";
+
+    // 响应字段名: 会话
+    public static final String STRING_KEY_SESSION = "session";
+
+    // 响应字段名: 客户消息
+    public static final String STRING_KEY_USER_MESSAGE = "userMessage";
+
+    // 响应字段名: AI消息
+    public static final String STRING_KEY_AI_MESSAGE = "aiMessage";
+
+    // JSON字段名: 来源引用列表
+    public static final String STRING_KEY_SOURCES = "sources";
+
+    // JSON字段名: 答案文本
+    public static final String STRING_KEY_ANSWER = "answer";
+
+    // JSON字段名: 意图元数据
+    public static final String STRING_KEY_INTENT = "intent";
+
+    // JSON字段名: 意图编码
+    public static final String STRING_KEY_INTENT_CODE = "intentCode";
+
+    // JSON字段名: 意图名称
+    public static final String STRING_KEY_INTENT_NAME = "intentName";
+
+    // JSON字段名: 意图置信度
+    public static final String STRING_KEY_CONFIDENCE = "confidence";
+
+    // JSON字段名: 情绪
+    public static final String STRING_KEY_EMOTION = "emotion";
+
+    // JSON字段名: 紧急度
+    public static final String STRING_KEY_URGENCY = "urgency";
+
+    // JSON字段名: 是否命中知识
+    public static final String STRING_KEY_HIT = "hit";
+
+    // JSON字段名: 召回条数
+    public static final String STRING_KEY_RETRIEVAL_TOTAL = "retrievalTotal";
+
+    // JSON字段名: 是否降级
+    public static final String STRING_KEY_FALLBACK = "fallback";
+
+    // JSON字段名: 降级原因
+    public static final String STRING_KEY_FALLBACK_REASON = "fallbackReason";
+
+    // 历史消息字段名: 消息角色
+    public static final String STRING_KEY_ROLE = "role";
+
+    // 历史消息字段名: 消息内容
+    public static final String STRING_KEY_CONTENT = "content";
+
+    // 咨询内容长度上限: 与 FastAPI 问答服务的截断保持一致
+    public static final Integer INTEGER_MAX_CONTENT_CHARS = 500;
+
+    // 首条消息生成会话标题的截取长度
+    public static final Integer INTEGER_MAX_TITLE_CHARS = 30;
+
+    // 降级原因截断长度: 防止异常堆栈撑大字段
+    public static final Integer INTEGER_MAX_FALLBACK_REASON_CHARS = 200;
+
+    // SQL片段: 会话消息条数自增2(一问一答)
+    public static final String STRING_SQL_MESSAGE_COUNT_PLUS_2 = "message_count = message_count + 2";
+
+    // SQL片段: 最近10条记录
+    public static final String STRING_SQL_LIMIT_10 = "limit 10";
+
+    // 提示消息: 请输入咨询内容
+    public static final String STRING_MSG_CHAT_CONTENT_REQUIRED = "请输入咨询内容";
+
+    // 提示消息: 会话已结束
+    public static final String STRING_MSG_CHAT_SESSION_ENDED = "该会话已结束，请新建对话";
+
+    // 提示消息: 会话不存在
+    public static final String STRING_MSG_SESSION_NOT_FOUND = "会话不存在";
+
+    // 提示消息: 来源数据序列化失败
+    public static final String STRING_MSG_CHAT_SOURCES_SERIALIZE_FAILED = "来源数据序列化失败";
+
+    // 提示消息: 问答失败兜底文案(异常消息为空时)
+    public static final String STRING_MSG_CHAT_FAILED_RETRY = "问答失败, 请稍后重试";
+
+    // 空JSON数组(sources 缺失时的兜底入库值, 保证前端按数组解析)
+    public static final String STRING_JSON_EMPTY_ARRAY = "[]";
+
+    // JWT声明键名: 登录用户信息
+    public static final String STRING_KEY_USER_KEY = "user_key";
+
+    // 响应字段名: 状态码
+    public static final String STRING_KEY_CODE = "code";
+
+    // 响应字段名: 数据对象
+    public static final String STRING_KEY_DATA = "data";
+
+    // 配置属性键名: 数据源连接URL
+    public static final String STRING_KEY_DATASOURCE_URL = "spring.datasource.url";
+
+    // 配置属性键名: 数据源用户名
+    public static final String STRING_KEY_DATASOURCE_USERNAME = "spring.datasource.username";
+
+    // 配置属性键名: 数据源密码
+    public static final String STRING_KEY_DATASOURCE_PASSWORD = "spring.datasource.password";
+
+    // 提示消息: 序列化用户信息失败
+    public static final String STRING_MSG_USER_SERIALIZE_FAILED = "序列化用户信息失败";
+
+    // 提示消息: Token已过期
+    public static final String STRING_MSG_TOKEN_EXPIRED = "Token已过期";
+
+    // 提示消息: 文件上传失败(拼接详情时的前缀)
+    public static final String STRING_MSG_FILE_UPLOAD_FAILED_PREFIX = "文件上传失败: ";
+
+    // 提示消息: 用户名已存在
+    public static final String STRING_MSG_USERNAME_EXISTS = "用户名已存在, 请更换用户名后再注册";
+
+    // 提示消息: 无法解析日期(拼接解析值时的前缀)
+    public static final String STRING_MSG_DATE_PARSE_FAILED_PREFIX = "无法解析日期: ";
+
+    // 提示消息: 无法解析日期(支持格式的说明)
+    public static final String STRING_MSG_DATE_PARSE_FAILED_SUFFIX = ", 支持的格式为 yyyy-MM-dd HH:mm:ss 或 ISO-8601";
+
+    // 提示消息: 默认操作成功
+    public static final String STRING_MSG_SUCCESS = "操作成功";
+
+    // 提示消息: 默认操作失败
+    public static final String STRING_MSG_FAILED = "操作失败";
+
+    // 提示消息: 首页启动成功欢迎语
+    public static final String STRING_MSG_WELCOME = "恭喜你, 成功启动了SpringBoot后端~";
+
+    // 提示消息: 登录用户名错误
+    public static final String STRING_MSG_USERNAME_ERROR = "用户名错误";
+
+    // 提示消息: 登录密码错误
+    public static final String STRING_MSG_PASSWORD_ERROR = "密码错误";
+
+    // 提示消息: 意图编码格式不合法
+    public static final String STRING_MSG_INTENT_CODE_INVALID = "意图编码仅支持小写字母、数字和下划线";
+
+    // 提示消息: 意图编码已存在(拼接编码值时的前缀)
+    public static final String STRING_MSG_INTENT_CODE_EXISTS_PREFIX = "意图编码【";
+
+    // 提示消息: 意图编码已存在(编码值之后的后缀)
+    public static final String STRING_MSG_INTENT_CODE_EXISTS_SUFFIX = "】已存在";
+
+    // 提示消息: 意图ID不能为空
+    public static final String STRING_MSG_INTENT_ID_REQUIRED = "意图 ID不能为空";
+
+    // 提示消息: 删除分类校验(拼接分类名称时的前缀)
+    public static final String STRING_MSG_CATEGORY_PREFIX = "分类【";
+
+    // 提示消息: 分类下存在FAQ禁止删除(分类名称之后的后缀)
+    public static final String STRING_MSG_CATEGORY_HAS_FAQ_SUFFIX = "】下存在FAQ，无法删除";
+
+    // 提示消息: 分类下存在文档禁止删除(分类名称之后的后缀)
+    public static final String STRING_MSG_CATEGORY_HAS_DOC_SUFFIX = "】下存在文档，无法删除";
+
+    // 字符集名称: UTF-8
+    public static final String STRING_CHARSET_UTF8 = "UTF-8";
+
+    // 整型401(未认证状态码)
+    public static final Integer INTEGER_401 = 401;
+
+    // 提示消息: 登录已过期需重新登录
+    public static final String STRING_MSG_LOGIN_EXPIRED = "登录已过期, 请重新登录";
+
+    // 提示消息: 注册失败
+    public static final String STRING_MSG_REGISTER_FAILED = "注册失败";
+
+    // 提示消息: 核心角色不允许删除
+    public static final String STRING_MSG_ROLE_DELETE_FORBIDDEN = "超级管理员和普通用户是系统的核心角色, 不允许删除";
+
+    // 提示消息: 头像上传失败
+    public static final String STRING_MSG_AVATAR_UPLOAD_FAILED = "上传头像失败, 请重新上传";
+
+    // 提示消息: 新密码与旧密码相同
+    public static final String STRING_MSG_NEW_PWD_SAME_AS_OLD = "新密码不能与旧密码相同";
+
+    // 提示消息: 旧密码错误
+    public static final String STRING_MSG_OLD_PWD_ERROR = "旧密码错误";
+
+    // 提示消息: 修改密码失败
+    public static final String STRING_MSG_PWD_UPDATE_FAILED = "修改密码失败, 请重新填写后提交";
+
+    // 提示消息: 上级菜单不能选择自己
+    public static final String STRING_MSG_MENU_PARENT_SELF_FORBIDDEN = "上级菜单不能选择自己";
+
+    // 整型5
+    public static final Integer INTEGER_5 = 5;
+
+    // 整型500(系统错误状态码)
+    public static final Integer INTEGER_500 = 500;
+
+    // 数据库健康检查: 诊断数据源获取连接的最大等待(毫秒)
+    public static final Integer INTEGER_DB_CHECK_MAX_WAIT_MS = 5000;
 }

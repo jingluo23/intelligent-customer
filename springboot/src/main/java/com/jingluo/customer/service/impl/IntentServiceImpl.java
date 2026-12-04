@@ -73,14 +73,15 @@ public class IntentServiceImpl implements IIntentService {
         intent.setIntentName(intent.getIntentName().trim());
 
         if (!intent.getIntentCode().matches(BaseConstants.INTENT_CODE_PATTERN)) {
-            throw new RuntimeException("意图编码仅支持小写字母、数字和下划线");
+            throw new RuntimeException(BaseConstants.STRING_MSG_INTENT_CODE_INVALID);
         }
 
         //意图编码唯一性校验
         Long count = intentMapper.selectCount(new LambdaQueryWrapper<Intent>()
                 .eq(Intent::getIntentCode, intent.getIntentCode()));
         if (Objects.nonNull(count) && count > 0) {
-            throw new RuntimeException("意图编码【" + intent.getIntentCode() + "】已存在");
+            throw new RuntimeException(BaseConstants.STRING_MSG_INTENT_CODE_EXISTS_PREFIX + intent.getIntentCode()
+                + BaseConstants.STRING_MSG_INTENT_CODE_EXISTS_SUFFIX);
         }
 
         //说明与关键词去掉首尾空白(为null/空白时存空字符串)
@@ -101,14 +102,14 @@ public class IntentServiceImpl implements IIntentService {
     public int updateIntent(Intent intent) {
         //意图 ID必填
         if (Objects.isNull(intent.getIntentId())) {
-            throw new RuntimeException("意图 ID不能为空");
+            throw new RuntimeException(BaseConstants.STRING_MSG_INTENT_ID_REQUIRED);
         }
         
         //去掉首尾空白后校验编码格式
         intent.setIntentCode(intent.getIntentCode().trim());
         intent.setIntentName(intent.getIntentName().trim());
         if (!intent.getIntentCode().matches(BaseConstants.INTENT_CODE_PATTERN)) {
-            throw new RuntimeException("意图编码仅支持小写字母、数字和下划线");
+            throw new RuntimeException(BaseConstants.STRING_MSG_INTENT_CODE_INVALID);
         }
         
         //修改时查重需排除自身
@@ -116,7 +117,8 @@ public class IntentServiceImpl implements IIntentService {
                 .eq(Intent::getIntentCode, intent.getIntentCode())
                 .ne(Intent::getIntentId, intent.getIntentId()));
         if (Objects.nonNull(count) && count > 0) {
-            throw new RuntimeException("意图编码【" + intent.getIntentCode() + "】已存在");
+            throw new RuntimeException(BaseConstants.STRING_MSG_INTENT_CODE_EXISTS_PREFIX + intent.getIntentCode()
+                + BaseConstants.STRING_MSG_INTENT_CODE_EXISTS_SUFFIX);
         }
         
         //说明与关键词去掉首尾空白(为null/空白时存空字符串)

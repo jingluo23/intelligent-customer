@@ -72,7 +72,8 @@ public class ApplicationConfig implements WebMvcConfigurer {
      */
     private static class FlexibleDateFormatter implements Formatter<Date> {
         //标准格式: 2026-10-30 13:13:01
-        private static final DateTimeFormatter STANDARD_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        private static final DateTimeFormatter STANDARD_FORMAT =
+            DateTimeFormatter.ofPattern(BaseConstants.STRING_DATE_TIME_PATTERN);
         //ISO-8601格式: 2026-10-30T05:13:01.298Z (Swagger UI对date-time类型自动填充的示例值)
         private static final DateTimeFormatter ISO_FORMAT = DateTimeFormatter.ISO_OFFSET_DATE_TIME;
 
@@ -109,7 +110,8 @@ public class ApplicationConfig implements WebMvcConfigurer {
                 return Date.from(OffsetDateTime.parse(value, ISO_FORMAT).toInstant());
             } catch (DateTimeParseException e) {
                 //两种格式都失败了, 说明传来的不是合法日期, 抛出异常交给spring统一处理
-                throw new ParseException("无法解析日期: " + value + ", 支持的格式为 yyyy-MM-dd HH:mm:ss 或 ISO-8601", 0);
+                throw new ParseException(BaseConstants.STRING_MSG_DATE_PARSE_FAILED_PREFIX + value
+                    + BaseConstants.STRING_MSG_DATE_PARSE_FAILED_SUFFIX, 0);
             }
         }
 

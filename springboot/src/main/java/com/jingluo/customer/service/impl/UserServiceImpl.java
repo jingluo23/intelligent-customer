@@ -3,14 +3,14 @@ package com.jingluo.customer.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.jingluo.customer.constants.BaseConstants;
 import com.jingluo.customer.domain.entity.User;
 import com.jingluo.customer.mapper.system.UserMapper;
 import com.jingluo.customer.service.IUserService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Collections;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
@@ -22,8 +22,13 @@ import java.util.Objects;
 @Service
 public class UserServiceImpl implements IUserService {
 
-    @Autowired
-    private UserMapper userMapper;
+    //用户数据访问层: 用户的增删改查
+    private final UserMapper userMapper;
+
+    //构造器注入: Spring推荐的方式, 保证依赖不可变且不为null
+    public UserServiceImpl(UserMapper userMapper) {
+        this.userMapper = userMapper;
+    }
 
     /**
      * 通过用户名查询用户
@@ -59,7 +64,7 @@ public class UserServiceImpl implements IUserService {
         User user = selectUserByUserName(newUser.getUserName());
 
         if (Objects.nonNull(user)) {
-            throw new RuntimeException("用户名已存在, 请更换用户名后再注册");
+            throw new RuntimeException(BaseConstants.STRING_MSG_USERNAME_EXISTS);
         }
 
         // MyBatis Plus 的 insert 方法，自动回填主键
@@ -152,6 +157,6 @@ public class UserServiceImpl implements IUserService {
     @Override
     public int deleteUserByUserIds(Long[] userIds) {
         // 外键 ON DELETE CASCADE 自动清理 user_role 关联记录
-        return userMapper.deleteBatchIds(Collections.singletonList(userIds));
+        return userMapper.deleteBatchIds(Arrays.asList(userIds));
     }
 }

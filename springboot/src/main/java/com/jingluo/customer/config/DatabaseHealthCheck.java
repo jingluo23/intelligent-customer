@@ -1,8 +1,8 @@
 package com.jingluo.customer.config;
 
 import com.alibaba.druid.pool.DruidDataSource;
+import com.jingluo.customer.constants.BaseConstants;
 import org.apache.commons.lang3.StringUtils;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Component;
@@ -20,17 +20,22 @@ import java.sql.SQLException;
 @Component
 public class DatabaseHealthCheck implements CommandLineRunner {
 
-    @Autowired
-    private Environment env;
+    //环境配置读取器: 获取 application.yml 中的数据源配置
+    private final Environment env;
+
+    //构造器注入: Spring推荐的方式, 保证依赖不可变且不为null
+    public DatabaseHealthCheck(Environment env) {
+        this.env = env;
+    }
 
     @Override
     public void run(String... args) {
         System.out.println("正在检查数据库连接配置...");
 
         // 从环境变量中获取数据库配置
-        String url = env.getProperty("spring.datasource.url");
-        String username = env.getProperty("spring.datasource.username");
-        String password = env.getProperty("spring.datasource.password");
+        String url = env.getProperty(BaseConstants.STRING_KEY_DATASOURCE_URL);
+        String username = env.getProperty(BaseConstants.STRING_KEY_DATASOURCE_USERNAME);
+        String password = env.getProperty(BaseConstants.STRING_KEY_DATASOURCE_PASSWORD);
 
         // 检查是否所有必需的属性都已配置
         if (StringUtils.isBlank(url) || StringUtils.isBlank(username) || StringUtils.isBlank(password)) {
@@ -52,7 +57,7 @@ public class DatabaseHealthCheck implements CommandLineRunner {
                 System.err.println("  缺失: spring.datasource.password");
             }
 
-            System.exit(1);
+            System.exit(BaseConstants.INTEGER_1);
             return;
         }
 
@@ -63,10 +68,10 @@ public class DatabaseHealthCheck implements CommandLineRunner {
         dataSource.setPassword(password);
 
         // 设置一些基本的连接池参数以确保快速测试
-        dataSource.setInitialSize(1);
-        dataSource.setMinIdle(1);
-        dataSource.setMaxActive(5);
-        dataSource.setMaxWait(5000); // 5秒超时
+        dataSource.setInitialSize(BaseConstants.INTEGER_1);
+        dataSource.setMinIdle(BaseConstants.INTEGER_1);
+        dataSource.setMaxActive(BaseConstants.INTEGER_5);
+        dataSource.setMaxWait(BaseConstants.INTEGER_DB_CHECK_MAX_WAIT_MS); // 5秒超时
 
         //dataSource本身也是AutoCloseable资源(Java9+允许直接引用已有变量), 一并交给try-with-resources管理:
         //离开try块时先自动关连接、再关连接池, 即使中途发生异常也能保证资源被释放
@@ -93,7 +98,7 @@ public class DatabaseHealthCheck implements CommandLineRunner {
             System.err.println("  6. MySQL驱动版本兼容");
 
             // 关闭应用
-            System.exit(1);
+            System.exit(BaseConstants.INTEGER_1);
         }
     }
 }

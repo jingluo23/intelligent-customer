@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -47,16 +46,8 @@ public class FileController extends BaseController {
             // 从配置文件获取上传的基础路径
             String uploadDir = FastConfig.getProfile() + BaseConstants.STRING_UPLOAD_DIR;
 
-            // 创建File对象表示上传目录
-            File dir = new File(uploadDir);
-
-            // 检查目录是否存在，如果不存在就创建（包括所有不存在的父目录）
-            // mkdirs() 和 mkdir() 的区别：
-            // - mkdir(): 只能创建单级目录，如果父目录不存在会失败
-            // - mkdirs(): 创建多级目录，如果父目录不存在会自动创建
-            if (!dir.exists()) {
-                dir.mkdirs(); // 创建目录（包括所有必要的父目录）
-            }
+            // 目录不存在则自动创建(含父目录), 已存在时静默通过
+            Files.createDirectories(Paths.get(uploadDir));
 
             // ==================== 第二步：生成唯一的文件名 ====================
 
@@ -115,7 +106,7 @@ public class FileController extends BaseController {
             // 例如：磁盘空间不足、没有写入权限、文件过大等
 
             // 返回错误响应，AjaxResult.error() 通常包含：code=500, msg=错误信息
-            return AjaxResult.error("文件上传失败: " + e.getMessage());
+            return AjaxResult.error(BaseConstants.STRING_MSG_FILE_UPLOAD_FAILED_PREFIX + e.getMessage());
         }
     }
 }

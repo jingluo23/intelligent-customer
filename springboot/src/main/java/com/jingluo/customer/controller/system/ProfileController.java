@@ -110,7 +110,7 @@ public class ProfileController extends BaseController {
         // 有两种情况会走到这里:
         // 1.用户没有选择文件(没有上传文件)
         // 2.文件保存成功, 但是数据库更新失败
-        return error("上传头像失败, 请重新上传");
+        return error(BaseConstants.STRING_MSG_AVATAR_UPLOAD_FAILED);
     }
 
     /**
@@ -197,11 +197,11 @@ public class ProfileController extends BaseController {
         // 用户密码修改前的密码
         String password = user.getPassword();
         if (newPassword.equals(password)) {
-            return error("新密码不能与旧密码相同");
+            return error(BaseConstants.STRING_MSG_NEW_PWD_SAME_AS_OLD);
         }
 
         if (!oldPassword.equals(password)) {
-            return error("旧密码错误");
+            return error(BaseConstants.STRING_MSG_OLD_PWD_ERROR);
         }
 
         // 修改该用户的密码
@@ -212,6 +212,6 @@ public class ProfileController extends BaseController {
             return success();
         }
 
-        return error("修改密码失败, 请重新填写后提交");
+        return error(BaseConstants.STRING_MSG_PWD_UPDATE_FAILED);
     }
 }

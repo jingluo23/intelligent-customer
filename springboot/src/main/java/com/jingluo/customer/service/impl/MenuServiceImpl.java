@@ -2,7 +2,7 @@ package com.jingluo.customer.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.jingluo.customer.constants.BaseConstants;
-import com.jingluo.customer.constants.RoleIdConstants;
+import com.jingluo.customer.constants.RoleIdEnums;
 import com.jingluo.customer.domain.entity.Menu;
 import com.jingluo.customer.domain.entity.User;
 import com.jingluo.customer.domain.response.TreeSelect;
@@ -61,7 +61,7 @@ public class MenuServiceImpl implements IMenuService {
         Long roleId = Objects.nonNull(u) ? u.getRoleId() : null;
 
         // 管理员显示所有菜单信息
-        if (!RoleIdConstants.ADMIN_ROLE_ID.equals(roleId)) {
+        if (!RoleIdEnums.ADMIN_ROLE_ID.getRoleId().equals(roleId)) {
             menu.setUserId(userId);
         }
 
@@ -200,7 +200,7 @@ public class MenuServiceImpl implements IMenuService {
         Long roleId = Objects.nonNull(u) ? u.getRoleId() : null;
 
         // 管理员显示所有菜单信息
-        if (!RoleIdConstants.ADMIN_ROLE_ID.equals(roleId)) {
+        if (!RoleIdEnums.ADMIN_ROLE_ID.getRoleId().equals(roleId)) {
             menu.setUserId(userId);
         }
         menus = menuMapper.selectMenuListByUserId(menu);

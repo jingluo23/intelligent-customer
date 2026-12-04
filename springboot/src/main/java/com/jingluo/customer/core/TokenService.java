@@ -95,9 +95,9 @@ public class TokenService {
 
         //5.将LoginUser对象转换为Json字符串
         try {
-            claims.put("user_key", objectMapper.writeValueAsString(loginUser));
+            claims.put(BaseConstants.STRING_KEY_USER_KEY, objectMapper.writeValueAsString(loginUser));
         } catch (Exception e) {
-            throw new RuntimeException("序列化用户信息失败", e);
+            throw new RuntimeException(BaseConstants.STRING_MSG_USER_SERIALIZE_FAILED, e);
         }
 
         //6.构建JWT token
@@ -132,7 +132,7 @@ public class TokenService {
             //3.解析token, 获取声明数据
             Claims claims = parseToken(token);
             //4.从声明数据中获取存储的用户JSON字符串
-            String userJson = claims.get("user_key", String.class);
+            String userJson = claims.get(BaseConstants.STRING_KEY_USER_KEY, String.class);
             //5.将JSON字符串反序列化为LoginUser对象
             return objectMapper.readValue(userJson, LoginUser.class);
         } catch (Exception e) {
@@ -189,7 +189,7 @@ public class TokenService {
 
         //判断是否已经过去(剩余时间<=0)
         if (expireTime - currentTime <= 0) {
-            throw new RuntimeException("Token已过期");
+            throw new RuntimeException(BaseConstants.STRING_MSG_TOKEN_EXPIRED);
         }
     }
 

@@ -1,6 +1,7 @@
 package com.jingluo.customer.core;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.jingluo.customer.constants.BaseConstants;
 import com.jingluo.customer.domain.base.AjaxResult;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -48,10 +49,10 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
 
         //3. 设置字符编码为UTF-8 (避免中文乱码)
-        response.setCharacterEncoding("UTF-8");
+        response.setCharacterEncoding(BaseConstants.STRING_CHARSET_UTF8);
 
         //4. 构建统一的错误响应
-        String jsonResponse = objectMapper.writeValueAsString(AjaxResult.error(401, "登录已过期, 请重新登录"));
+        String jsonResponse = objectMapper.writeValueAsString(AjaxResult.error(BaseConstants.INTEGER_401, BaseConstants.STRING_MSG_LOGIN_EXPIRED));
 
         //5. 将JSON响应数据写入HTTP响应体
         response.getWriter().println(jsonResponse);

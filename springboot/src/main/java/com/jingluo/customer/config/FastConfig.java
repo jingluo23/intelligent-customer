@@ -52,8 +52,8 @@ public class FastConfig {
         if (StringUtils.isNotBlank(profile) && (profile.startsWith(BaseConstants.STRING_RELATIVE_PATH_PREFIX_UNIX)
             || profile.startsWith(BaseConstants.STRING_RELATIVE_PATH_PREFIX_WINDOWS))) {
             String userDir = System.getProperty(BaseConstants.STRING_USER_DIR);
-            // 去掉相对路径前缀 ./ 或 .\
-            String relativePath = profile.substring(2);
+            // 去掉相对路径前缀 ./ 或 .\(两种前缀等长, 取任一前缀长度即可)
+            String relativePath = profile.substring(BaseConstants.STRING_RELATIVE_PATH_PREFIX_UNIX.length());
 
             // 聪明的检测方式：看看当前目录下有没有 pom.xml
             // 有 = 当前在 Maven 子模块里启动（比如 mvn spring-boot:run）

@@ -45,12 +45,12 @@ public class LoginController extends BaseController {
         //步骤1: 验证用户是否存在
         User user = userService.selectUserByUserName(loginBody.getUserName());
         if (Objects.isNull(user)) {
-            throw new RuntimeException("用户名错误");
+            throw new RuntimeException(BaseConstants.STRING_MSG_USERNAME_ERROR);
         }
 
         //步骤2: 验证密码是否正确
         if (!loginBody.getPassword().equals(user.getPassword())) {
-            throw new RuntimeException("密码错误");
+            throw new RuntimeException(BaseConstants.STRING_MSG_PASSWORD_ERROR);
         }
 
         //步骤3: 创建登录用户对象

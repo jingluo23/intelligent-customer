@@ -147,7 +147,8 @@ public class KnowledgeCategoryServiceImpl implements IKnowledgeCategoryService {
                     new LambdaQueryWrapper<KnowledgeFaq>()
                             .eq(KnowledgeFaq::getCategoryId, categoryId));
             if (Objects.nonNull(faqCount) && faqCount > 0) {
-                throw new RuntimeException("分类【" + categoryName + "】下存在FAQ，无法删除");
+                throw new RuntimeException(BaseConstants.STRING_MSG_CATEGORY_PREFIX + categoryName
+                    + BaseConstants.STRING_MSG_CATEGORY_HAS_FAQ_SUFFIX);
             }
 
             //文档引用校验
@@ -155,7 +156,7 @@ public class KnowledgeCategoryServiceImpl implements IKnowledgeCategoryService {
                     new LambdaQueryWrapper<KnowledgeDocument>()
                             .eq(KnowledgeDocument::getCategoryId, categoryId));
             if (Objects.nonNull(documentCount) && documentCount > 0) {
-                throw new RuntimeException("分类【" + categoryName + "】下存在文档，无法删除");
+                throw new RuntimeException(BaseConstants.STRING_MSG_CATEGORY_PREFIX + categoryName + BaseConstants.STRING_MSG_CATEGORY_HAS_DOC_SUFFIX);
             }
         }
 

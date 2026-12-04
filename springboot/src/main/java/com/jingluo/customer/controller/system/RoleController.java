@@ -1,7 +1,8 @@
 package com.jingluo.customer.controller.system;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.jingluo.customer.constants.RoleIdConstants;
+import com.jingluo.customer.constants.BaseConstants;
+import com.jingluo.customer.constants.RoleIdEnums;
 import com.jingluo.customer.controller.BaseController;
 import com.jingluo.customer.domain.base.AjaxResult;
 import com.jingluo.customer.domain.base.TableDataInfo;
@@ -98,8 +99,9 @@ public class RoleController extends BaseController {
     @DeleteMapping("/deleteRoleByRoleIds/{roleIds}")
     public AjaxResult deleteRoleByRoleIds(@PathVariable Long[] roleIds) {
         for (Long roleId : roleIds) {
-            if (RoleIdConstants.ADMIN_ROLE_ID.equals(roleId) || RoleIdConstants.USER_ROLE_ID.equals(roleId)) {
-                return error("超级管理员和普通用户是系统的核心角色, 不允许删除");
+            if (RoleIdEnums.ADMIN_ROLE_ID.getRoleId().equals(roleId)
+                || RoleIdEnums.USER_ROLE_ID.getRoleId().equals(roleId)) {
+                return error(BaseConstants.STRING_MSG_ROLE_DELETE_FORBIDDEN);
             }
         }
 

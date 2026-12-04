@@ -1,5 +1,6 @@
 package com.jingluo.customer.controller.system;
 
+import com.jingluo.customer.constants.BaseConstants;
 import com.jingluo.customer.controller.BaseController;
 import com.jingluo.customer.domain.base.AjaxResult;
 import com.jingluo.customer.domain.entity.User;
@@ -42,7 +43,7 @@ public class RegisterController extends BaseController {
         //执行注册逻辑
         boolean regFlag = userService.registerUser(newUser);
         if (!regFlag) {
-            return error("注册失败");
+            return error(BaseConstants.STRING_MSG_REGISTER_FAILED);
         }
 
         return success();

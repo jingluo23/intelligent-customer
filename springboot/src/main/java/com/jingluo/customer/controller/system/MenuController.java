@@ -80,7 +80,7 @@ public class MenuController extends BaseController {
     public AjaxResult updateMenu(@RequestBody Menu menu) {
         //上级菜单不能选择自己, 例如: 将用户管理的上级菜单选择为用户管理
         if (menu.getMenuId().equals(menu.getParentId())) {
-            return error("上级菜单不能选择自己");
+            return error(BaseConstants.STRING_MSG_MENU_PARENT_SELF_FORBIDDEN);
         }
 
         return toAjax(menuService.updateMenu(menu));

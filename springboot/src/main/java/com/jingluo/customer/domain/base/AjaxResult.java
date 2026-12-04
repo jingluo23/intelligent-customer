@@ -1,5 +1,7 @@
 package com.jingluo.customer.domain.base;
 
+import com.jingluo.customer.constants.BaseConstants;
+
 import java.util.HashMap;
 import java.util.Objects;
 
@@ -24,8 +26,8 @@ public class AjaxResult extends HashMap<String, Object> {
      * @param msg  返回消息
      */
     public AjaxResult(int code, String msg) {
-        super.put("code", code);
-        super.put("msg", msg);
+        super.put(BaseConstants.STRING_KEY_CODE, code);
+        super.put(BaseConstants.STRING_KEY_MSG, msg);
     }
 
     /**
@@ -36,11 +38,11 @@ public class AjaxResult extends HashMap<String, Object> {
      * @param data 数据对象
      */
     public AjaxResult(int code, String msg, Object data) {
-        super.put("code", code);
-        super.put("msg", msg);
+        super.put(BaseConstants.STRING_KEY_CODE, code);
+        super.put(BaseConstants.STRING_KEY_MSG, msg);
 
         if (Objects.nonNull(data)) {
-            super.put("data", data);
+            super.put(BaseConstants.STRING_KEY_DATA, data);
         }
     }
 
@@ -52,7 +54,7 @@ public class AjaxResult extends HashMap<String, Object> {
      * @return 成功消息
      */
     public static AjaxResult success(String msg, Object data) {
-        return new AjaxResult(200, msg, data);
+        return new AjaxResult(BaseConstants.INTEGER_200, msg, data);
     }
 
     /**
@@ -61,7 +63,7 @@ public class AjaxResult extends HashMap<String, Object> {
      * @return 成功消息
      */
     public static AjaxResult success() {
-        return AjaxResult.success("操作成功");
+        return AjaxResult.success(BaseConstants.STRING_MSG_SUCCESS);
     }
 
     /**
@@ -71,7 +73,7 @@ public class AjaxResult extends HashMap<String, Object> {
      * @return 数据
      */
     public static AjaxResult success(Object data) {
-        return AjaxResult.success("操作成功", data);
+        return AjaxResult.success(BaseConstants.STRING_MSG_SUCCESS, data);
     }
 
     /**
@@ -90,7 +92,7 @@ public class AjaxResult extends HashMap<String, Object> {
      * @return 错误消息
      */
     public static AjaxResult error() {
-        return AjaxResult.error("操作失败");
+        return AjaxResult.error(BaseConstants.STRING_MSG_FAILED);
     }
 
     /**
@@ -111,7 +113,7 @@ public class AjaxResult extends HashMap<String, Object> {
      * @return 错误消息
      */
     public static AjaxResult error(String msg, Object data) {
-        return new AjaxResult(500, msg, data);
+        return new AjaxResult(BaseConstants.INTEGER_500, msg, data);
     }
 
     /**
