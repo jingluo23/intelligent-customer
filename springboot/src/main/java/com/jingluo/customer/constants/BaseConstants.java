@@ -1,5 +1,8 @@
 package com.jingluo.customer.constants;
 
+import java.util.List;
+import java.util.Set;
+
 /**
  * @Author: 鲸落
  * @Date: 2026/12/2 11:01
@@ -94,7 +97,7 @@ public class BaseConstants {
     // 请求参数名: 每页条数
     public static final String STRING_PAGE_SIZE = "pageSize";
 
-    // 默认页码
+    // 整型1
     public static final Integer INTEGER_1 = 1;
 
     // 默认每页条数
@@ -183,4 +186,250 @@ public class BaseConstants {
 
     //意图编码规则: 只允许小写字母、数字与下划线
     public static final String INTENT_CODE_PATTERN = "^[a-z0-9_]+$";
+
+    // SQL片段: 仅取一条记录
+    public static final String STRING_SQL_LIMIT_1 = "limit 1";
+
+    // 日期时间格式(yyyy-MM-dd HH:mm:ss)
+    public static final String STRING_DATE_TIME_PATTERN = "yyyy-MM-dd HH:mm:ss";
+
+    // 知识同步状态名称: 待同步
+    public static final String STRING_STATUS_NAME_PENDING = "待同步";
+
+    // 知识同步状态名称: 已同步
+    public static final String STRING_STATUS_NAME_SYNCED = "已同步";
+
+    // 知识同步状态名称: 失败
+    public static final String STRING_STATUS_NAME_FAILED = "失败";
+
+    // 响应字段名: 同步状态码
+    public static final String STRING_KEY_SYNC_STATUS = "syncStatus";
+
+    // 响应字段名: 同步状态中文名称
+    public static final String STRING_KEY_STATUS_NAME = "statusName";
+
+    // 响应字段名: AI服务是否可用
+    public static final String STRING_KEY_AI_AVAILABLE = "aiAvailable";
+
+    // 响应字段名: 索引向量条数
+    public static final String STRING_KEY_ITEM_COUNT = "itemCount";
+
+    // 响应字段名/指纹键: FAQ条数
+    public static final String STRING_KEY_FAQ_COUNT = "faqCount";
+
+    // 响应字段名/指纹键: 已解析文档块数
+    public static final String STRING_KEY_CHUNK_COUNT = "chunkCount";
+
+    // 指纹键: FAQ最大更新时间
+    public static final String STRING_KEY_FAQ_MAX_UPDATE_TIME = "faqMaxUpdateTime";
+
+    // 指纹键: 文档块最大更新时间
+    public static final String STRING_KEY_CHUNK_MAX_UPDATE_TIME = "chunkMaxUpdateTime";
+
+    // 指纹键: 最大文档块ID
+    public static final String STRING_KEY_MAX_CHUNK_ID = "maxChunkId";
+
+    // 响应字段名: 上次同步时间
+    public static final String STRING_KEY_LAST_SYNC_TIME = "lastSyncTime";
+
+    // 响应字段名: 上次同步耗时(毫秒)
+    public static final String STRING_KEY_LAST_ELAPSED_MS = "lastElapsedMs";
+
+    // 响应字段名: 上次操作人
+    public static final String STRING_KEY_LAST_OPERATOR = "lastOperator";
+
+    // 响应字段名: 上次失败原因
+    public static final String STRING_KEY_LAST_ERROR_MSG = "lastErrorMsg";
+
+    //参与指纹比对的 5 个键: 与 KnowledgeSyncMapper.xml 的统计别名、FastAPI 语料指纹的键逐一对应
+    //itemCount 需要展开 FAQ 候选才能算出, embeddingModel 属于索引侧配置, 均不参与比对
+    public static final List<String> FINGERPRINT_KEYS = List.of(
+            STRING_KEY_FAQ_COUNT, STRING_KEY_FAQ_MAX_UPDATE_TIME, STRING_KEY_CHUNK_COUNT,
+            STRING_KEY_CHUNK_MAX_UPDATE_TIME, STRING_KEY_MAX_CHUNK_ID);
+
+    // AI同步客户端: 连接超时(毫秒)
+    public static final Integer INTEGER_CONNECT_TIMEOUT_MS = 5000;
+
+    // AI同步客户端: 读取超时(毫秒)
+    public static final Integer INTEGER_READ_TIMEOUT_MS = 30000;
+
+    // FastAPI知识同步接口路径: 查询索引状态
+    public static final String STRING_PATH_AI_KNOWLEDGE_SYNC_STATUS = "/ai/knowledge/sync/status";
+
+    // JSON响应字段名: 提示消息
+    public static final String STRING_KEY_MSG = "msg";
+
+    // 提示消息: AI索引状态服务调用失败(通用兜底文案)
+    public static final String STRING_MSG_AI_STATUS_CALL_FAILED = "AI 索引状态服务调用失败";
+
+    // 提示消息: AI索引状态查询失败
+    public static final String STRING_MSG_AI_STATUS_QUERY_FAILED = "AI 索引状态查询失败";
+
+    // 提示消息: AI索引状态查询失败(拼接详情时的前缀)
+    public static final String STRING_MSG_AI_STATUS_QUERY_FAILED_PREFIX = "AI 索引状态查询失败: ";
+
+    // 提示消息: 无法连接AI服务
+    public static final String STRING_MSG_AI_SERVICE_UNREACHABLE = "无法连接 AI 服务，请确认 FastAPI 已启动";
+
+    // 提示消息: AI索引状态服务未返回结果
+    public static final String STRING_MSG_AI_STATUS_EMPTY_RESULT = "AI 索引状态服务未返回结果";
+
+    // 提示消息: AI索引状态服务未返回状态数据
+    public static final String STRING_MSG_AI_STATUS_EMPTY_DATA = "AI 索引状态服务未返回状态数据";
+
+    // AI索引重建客户端: 读取超时(毫秒, 全量向量化耗时长于状态查询)
+    public static final Integer INTEGER_REBUILD_READ_TIMEOUT_MS = 180000;
+
+    // FastAPI知识同步接口路径: 强制重建索引
+    public static final String STRING_PATH_AI_KNOWLEDGE_SYNC_REBUILD = "/ai/knowledge/sync/rebuild";
+
+    // 提示消息: AI索引重建服务调用失败(通用兜底文案)
+    public static final String STRING_MSG_AI_REBUILD_CALL_FAILED = "AI 索引重建服务调用失败";
+
+    // 提示消息: AI索引重建失败
+    public static final String STRING_MSG_AI_REBUILD_FAILED = "AI 索引重建失败";
+
+    // 提示消息: AI索引重建失败(拼接详情时的前缀)
+    public static final String STRING_MSG_AI_REBUILD_FAILED_PREFIX = "AI 索引重建失败: ";
+
+    // 提示消息: AI索引重建服务未返回结果
+    public static final String STRING_MSG_AI_REBUILD_EMPTY_RESULT = "AI 索引重建服务未返回结果";
+
+    // 提示消息: AI索引重建服务未返回重建数据
+    public static final String STRING_MSG_AI_REBUILD_EMPTY_DATA = "AI 索引重建服务未返回重建数据";
+
+    //失败原因入库前的最大长度, 与 knowledge_sync.error_msg 字段长度(varchar 500)一致
+    public static final int INTEGER_ERROR_MSG_MAX_LENGTH = 500;
+
+    // 响应字段名: 索引是否已重建
+    public static final String STRING_KEY_REBUILT = "rebuilt";
+
+    // 响应字段名: 重建耗时(毫秒)
+    public static final String STRING_KEY_ELAPSED_MS = "elapsedMs";
+
+    // 提示消息: 未知错误(异常消息为空时的兜底文案)
+    public static final String STRING_MSG_UNKNOWN_ERROR = "未知错误";
+
+    // 提示消息: 知识库暂无可同步内容(空库重建成功时)
+    public static final String STRING_MSG_KNOWLEDGE_EMPTY = "知识库暂无可同步内容";
+
+    // 提示消息: 索引重建成功
+    public static final String STRING_MSG_REBUILD_SUCCESS = "索引重建成功";
+
+    // AI文档解析客户端: 读取超时(毫秒, 文档解析耗时长于状态查询)
+    public static final Integer INTEGER_PARSE_READ_TIMEOUT_MS = 60000;
+
+    // FastAPI知识库接口路径: 文档解析切分
+    public static final String STRING_PATH_AI_KNOWLEDGE_DOCUMENT_PARSE = "/ai/knowledge/document/parse";
+
+    // multipart表单字段名: 文件
+    public static final String STRING_FORM_KEY_FILE = "file";
+
+    // multipart表单字段名: 文档名称
+    public static final String STRING_FORM_KEY_DOC_NAME = "docName";
+
+    // multipart表单字段名: 文件类型
+    public static final String STRING_FORM_KEY_FILE_TYPE = "fileType";
+
+    // multipart文件部分的ASCII文件名前缀(拼接fileType得到完整文件名)
+    public static final String STRING_PARSE_FILENAME_PREFIX = "document.";
+
+    // 提示消息: 读取文档文件失败(拼接详情时的前缀)
+    public static final String STRING_MSG_DOC_READ_FAILED_PREFIX = "读取文档文件失败: ";
+
+    // 提示消息: AI文档解析失败
+    public static final String STRING_MSG_AI_PARSE_FAILED = "AI 文档解析失败";
+
+    // 提示消息: AI文档解析失败(拼接详情时的前缀)
+    public static final String STRING_MSG_AI_PARSE_FAILED_PREFIX = "AI 文档解析失败: ";
+
+    // 提示消息: 无法连接AI文档解析服务
+    public static final String STRING_MSG_AI_PARSE_SERVICE_UNREACHABLE = "无法连接 AI 文档解析服务，请确认 FastAPI 已启动";
+
+    // 提示消息: AI文档解析服务未返回结果
+    public static final String STRING_MSG_AI_PARSE_EMPTY_RESULT = "AI 文档解析服务未返回结果";
+
+    // 提示消息: AI服务未返回切分块
+    public static final String STRING_MSG_AI_PARSE_EMPTY_CHUNKS = "AI 服务未返回切分块";
+
+    // 提示消息: AI文档解析服务调用失败(通用兜底文案)
+    public static final String STRING_MSG_AI_PARSE_CALL_FAILED = "AI 文档解析服务调用失败";
+
+    //允许上传的文档后缀(不支持旧版 .doc)
+    public static final Set<String> ALLOWED_FILE_TYPES = Set.of("pdf", "docx", "txt", "md");
+
+    //单个文档大小上限: 20MB
+    public static final long MAX_FILE_SIZE = 20L * 1024 * 1024;
+
+    // 知识文档上传子目录名
+    public static final String STRING_KNOWLEDGE_DIR = "/knowledge";
+
+    // 知识文档访问路径前缀
+    public static final String STRING_KNOWLEDGE_PREFIX = "/profile/knowledge/";
+
+    // 静态资源访问路径前缀
+    public static final String STRING_PROFILE_PREFIX = "/profile/";
+
+    // 整型2
+    public static final Integer INTEGER_2 = 2;
+
+    // 整型3
+    public static final Integer INTEGER_3 = 3;
+
+    // 提示消息: 所选分类不存在
+    public static final String STRING_MSG_CATEGORY_NOT_FOUND = "所选分类不存在";
+
+    // 提示消息: 无法获取文件名
+    public static final String STRING_MSG_FILENAME_MISSING = "无法获取文件名，请重新选择文件";
+
+    // 提示消息: 不支持的文件格式
+    public static final String STRING_MSG_FILE_TYPE_UNSUPPORTED = "不支持的文件格式，仅支持 pdf、docx、txt、md";
+
+    // 提示消息: 文件大小超限
+    public static final String STRING_MSG_FILE_TOO_LARGE = "文件大小不能超过20MB";
+
+    // 提示消息: 文件保存失败(拼接详情时的前缀)
+    public static final String STRING_MSG_FILE_SAVE_FAILED_PREFIX = "文件保存失败: ";
+
+    // 提示消息: 文档保存失败(建档失败)
+    public static final String STRING_MSG_DOC_SAVE_FAILED = "文档保存失败";
+
+    // 提示消息: 文档不存在
+    public static final String STRING_MSG_DOC_NOT_FOUND = "文档不存在";
+
+    // 提示消息: 文档文件不存在, 无法重新解析
+    public static final String STRING_MSG_DOC_FILE_MISSING = "文档文件不存在，无法重新解析";
+
+    // 提示消息: 文档ID不能为空
+    public static final String STRING_MSG_DOC_ID_REQUIRED = "文档ID不能为空";
+
+    // 提示消息: 切分块ID不能为空
+    public static final String STRING_MSG_CHUNK_ID_REQUIRED = "切分块ID不能为空";
+
+    // 提示消息: 切分块内容不能为空
+    public static final String STRING_MSG_CHUNK_CONTENT_REQUIRED = "切分块内容不能为空";
+
+    // 提示消息: 切分块不存在
+    public static final String STRING_MSG_CHUNK_NOT_FOUND = "切分块不存在";
+
+    // 提示消息: 请选择要删除的切分块
+    public static final String STRING_MSG_CHUNK_SELECT_REQUIRED = "请选择要删除的切分块";
+
+    // 提示消息: 切分块不存在或已删除
+    public static final String STRING_MSG_CHUNK_ALREADY_DELETED = "切分块不存在或已删除";
+
+    // 提示消息: 请选择要删除的文档
+    public static final String STRING_MSG_DOC_SELECT_REQUIRED = "请选择要删除的文档";
+
+    // 提示消息: 文档不存在或已删除
+    public static final String STRING_MSG_DOC_ALREADY_DELETED = "文档不存在或已删除";
+
+    // 提示消息: 文档解析失败(失败原因为空时的兜底文案)
+    public static final String STRING_MSG_DOC_PARSE_FAILED = "文档解析失败";
+
+    // 提示消息: 重新解析成功
+    public static final String STRING_MSG_REPARSE_SUCCESS = "重新解析成功";
+
+    // 提示消息: 重新解析失败(拼接详情时的前缀)
+    public static final String STRING_MSG_REPARSE_FAILED_PREFIX = "重新解析失败: ";
 }
